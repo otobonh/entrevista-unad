@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevista – Investigación IA UNAD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4fb;min-height:100vh;padding:0 0 40px}
+
+.header{background:linear-gradient(135deg,#003DA5,#0052CC);padding:20px 24px 16px;position:relative}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#E87722,#F5A623,#E87722)}
+.header-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#003DA5;text-align:center;line-height:1.2;flex-shrink:0}
+.header-text h1{color:#fff;font-size:15px;font-weight:700}
+.header-text p{color:rgba(255,255,255,0.85);font-size:11px;margin-top:3px;line-height:1.5}
+
+.container{max-width:640px;margin:0 auto;padding:24px 16px 0}
+
+.intro-card{background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:18px 20px;margin-bottom:20px}
+.intro-card h2{font-size:14px;font-weight:700;color:#003DA5;margin-bottom:8px}
+.intro-card p{font-size:12px;color:#555;line-height:1.65}
+.intro-card .badge{display:inline-block;background:#E6F1FB;color:#0C447C;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.04em}
+
+.form-card{background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:20px;margin-bottom:14px}
+.question-num{font-size:10px;font-weight:700;color:#E87722;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.question-text{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:10px;line-height:1.45}
+textarea{width:100%;border:1px solid #dde3ed;border-radius:8px;padding:10px 12px;font-size:12px;font-family:Arial,sans-serif;color:#1a1a1a;resize:vertical;min-height:80px;outline:none;transition:border .2s}
+textarea:focus{border-color:#003DA5}
+
+.datos-card{background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:20px;margin-bottom:20px}
+.datos-card h3{font-size:13px;font-weight:700;color:#003DA5;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.field input{width:100%;border:1px solid #dde3ed;border-radius:8px;padding:9px 12px;font-size:12px;font-family:Arial,sans-serif;color:#1a1a1a;outline:none;transition:border .2s}
+.field input:focus{border-color:#003DA5}
+.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.consent{background:#F5F7FA;border-radius:8px;padding:12px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start}
+.consent input[type=checkbox]{margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#003DA5}
+.consent label{font-size:11px;color:#555;line-height:1.6;cursor:pointer}
+
+.btn-submit{width:100%;background:#003DA5;color:#fff;border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;font-family:Arial,sans-serif}
+.btn-submit:hover{background:#0052CC}
+.btn-submit:active{background:#002d7a}
+
+.success{display:none;background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:32px 20px;text-align:center;margin-bottom:20px}
+.success .icon{width:56px;height:56px;background:#EAF3DE;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.success h2{font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:8px}
+.success p{font-size:12px;color:#666;line-height:1.6}
+
+.footer{max-width:640px;margin:16px auto 0;text-align:center;font-size:10px;color:#999;line-height:1.7;padding:0 16px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">UNAD</div>
+    <div class="header-text">
+      <h1>Entrevista de investigación</h1>
+      <p>Metodología de la Investigación · Código 100103<br>Fase 3 – Afianzamiento e identificación</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="intro-card">
+    <div class="badge">PARTICIPACIÓN VOLUNTARIA</div>
+    <h2>Dependencia cotidiana de la IA en estudiantes universitarios de Medellín</h2>
+    <p>Esta entrevista hace parte de un ejercicio investigativo académico de la UNAD. Tu participación es voluntaria y confidencial. No hay respuestas correctas o incorrectas — lo que importa es tu experiencia real. Toma aproximadamente <strong>10 minutos</strong>.</p>
+  </div>
+
+  <div id="form-area">
+
+    <div class="form-card">
+      <div class="question-num">Pregunta 1 de 5</div>
+      <div class="question-text">¿Con qué frecuencia utilizas herramientas de inteligencia artificial (ChatGPT, Copilot, Gemini u otras) durante tu día? ¿Para qué las usas principalmente?</div>
+      <textarea id="r1" placeholder="Escribe tu respuesta aquí..."></textarea>
+    </div>
+
+    <div class="form-card">
+      <div class="question-num">Pregunta 2 de 5</div>
+      <div class="question-text">¿Sientes que podrías tomar decisiones académicas o cotidianas sin consultar la IA? ¿Por qué?</div>
+      <textarea id="r2" placeholder="Escribe tu respuesta aquí..."></textarea>
+    </div>
+
+    <div class="form-card">
+      <div class="question-num">Pregunta 3 de 5</div>
+      <div class="question-text">¿Has notado algún cambio en tu forma de pensar o argumentar desde que empezaste a usar IA con frecuencia?</div>
+      <textarea id="r3" placeholder="Escribe tu respuesta aquí..."></textarea>
+    </div>
+
+    <div class="form-card">
+      <div class="question-num">Pregunta 4 de 5</div>
+      <div class="question-text">¿Tu institución educativa les ha dado orientaciones sobre el uso ético o responsable de la inteligencia artificial?</div>
+      <textarea id="r4" placeholder="Escribe tu respuesta aquí..."></textarea>
+    </div>
+
+    <div class="form-card">
+      <div class="question-num">Pregunta 5 de 5</div>
+      <div class="question-text">¿Crees que el uso de IA te ha hecho más o menos autónomo/a? Explícame con un ejemplo de tu experiencia.</div>
+      <textarea id="r5" placeholder="Escribe tu respuesta aquí..."></textarea>
+    </div>
+
+    <div class="datos-card">
+      <h3>Datos del participante (opcionales)</h3>
+      <div class="fields-row">
+        <div class="field">
+          <label>Nombre o seudónimo</label>
+          <input type="text" id="nombre" placeholder="Ej: Laura P.">
+        </div>
+        <div class="field">
+          <label>Edad</label>
+          <input type="number" id="edad" placeholder="Ej: 22" min="15" max="70">
+        </div>
+      </div>
+      <div class="fields-row">
+        <div class="field">
+          <label>Carrera / Programa</label>
+          <input type="text" id="carrera" placeholder="Ej: Ingeniería">
+        </div>
+        <div class="field">
+          <label>Tiempo en el sector</label>
+          <input type="text" id="tiempo" placeholder="Ej: 2 años">
+        </div>
+      </div>
+    </div>
+
+    <div class="consent">
+      <input type="checkbox" id="consent">
+      <label for="consent">Otorgo mi consentimiento voluntario para participar en esta entrevista con fines académicos. Entiendo que mis respuestas son confidenciales y no me generarán ninguna consecuencia negativa.</label>
+    </div>
+
+    <button class="btn-submit" onclick="enviar()">Enviar respuestas</button>
+  </div>
+
+  <div class="success" id="success">
+    <div class="icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>¡Gracias por participar!</h2>
+    <p>Tus respuestas han sido registradas exitosamente.<br>Tu aporte es muy valioso para esta investigación.<br><br><strong>Diana Carolina Pereira Tobón</strong><br>UNAD – Metodología de la Investigación 2026</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  Investigadora: Diana Carolina Pereira Tobón · C.C. 1036630095<br>
+  Universidad Nacional Abierta y a Distancia UNAD · CEAD Medellín · 2026<br>
+  Curso Metodología de la Investigación · Código 100103
+</div>
+
+<script>
+function enviar() {
+  const r1 = document.getElementById('r1').value.trim();
+  const r2 = document.getElementById('r2').value.trim();
+  const r3 = document.getElementById('r3').value.trim();
+  const r4 = document.getElementById('r4').value.trim();
+  const r5 = document.getElementById('r5').value.trim();
+  const consent = document.getElementById('consent').checked;
+
+  if (!r1 || !r2 || !r3 || !r4 || !r5) {
+    alert('Por favor responde todas las preguntas antes de enviar.');
+    return;
+  }
+  if (!consent) {
+    alert('Por favor marca el consentimiento de participación para continuar.');
+    return;
+  }
+
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
