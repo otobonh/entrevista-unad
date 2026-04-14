@@ -7,27 +7,22 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;background:#f0f4fb;min-height:100vh;padding:0 0 40px}
-
 .header{background:linear-gradient(135deg,#003DA5,#0052CC);padding:20px 24px 16px;position:relative}
 .header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#E87722,#F5A623,#E87722)}
 .header-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .logo{width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#003DA5;text-align:center;line-height:1.2;flex-shrink:0}
 .header-text h1{color:#fff;font-size:15px;font-weight:700}
 .header-text p{color:rgba(255,255,255,0.85);font-size:11px;margin-top:3px;line-height:1.5}
-
 .container{max-width:640px;margin:0 auto;padding:24px 16px 0}
-
 .intro-card{background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:18px 20px;margin-bottom:20px}
 .intro-card h2{font-size:14px;font-weight:700;color:#003DA5;margin-bottom:8px}
 .intro-card p{font-size:12px;color:#555;line-height:1.65}
 .intro-card .badge{display:inline-block;background:#E6F1FB;color:#0C447C;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.04em}
-
 .form-card{background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:20px;margin-bottom:14px}
 .question-num{font-size:10px;font-weight:700;color:#E87722;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
 .question-text{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:10px;line-height:1.45}
 textarea{width:100%;border:1px solid #dde3ed;border-radius:8px;padding:10px 12px;font-size:12px;font-family:Arial,sans-serif;color:#1a1a1a;resize:vertical;min-height:80px;outline:none;transition:border .2s}
 textarea:focus{border-color:#003DA5}
-
 .datos-card{background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:20px;margin-bottom:20px}
 .datos-card h3{font-size:13px;font-weight:700;color:#003DA5;margin-bottom:14px}
 .field{margin-bottom:12px}
@@ -35,21 +30,18 @@ textarea:focus{border-color:#003DA5}
 .field input{width:100%;border:1px solid #dde3ed;border-radius:8px;padding:9px 12px;font-size:12px;font-family:Arial,sans-serif;color:#1a1a1a;outline:none;transition:border .2s}
 .field input:focus{border-color:#003DA5}
 .fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
 .consent{background:#F5F7FA;border-radius:8px;padding:12px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start}
 .consent input[type=checkbox]{margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#003DA5}
 .consent label{font-size:11px;color:#555;line-height:1.6;cursor:pointer}
-
 .btn-submit{width:100%;background:#003DA5;color:#fff;border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;font-family:Arial,sans-serif}
 .btn-submit:hover{background:#0052CC}
-.btn-submit:active{background:#002d7a}
-
+.btn-submit:disabled{background:#aaa;cursor:not-allowed}
 .success{display:none;background:#fff;border-radius:10px;border:1px solid #dde3ed;padding:32px 20px;text-align:center;margin-bottom:20px}
 .success .icon{width:56px;height:56px;background:#EAF3DE;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
 .success h2{font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:8px}
 .success p{font-size:12px;color:#666;line-height:1.6}
-
 .footer{max-width:640px;margin:16px auto 0;text-align:center;font-size:10px;color:#999;line-height:1.7;padding:0 16px}
+.error-msg{background:#FCEBEB;border:1px solid #F09595;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#791F1F;display:none}
 </style>
 </head>
 <body>
@@ -65,7 +57,6 @@ textarea:focus{border-color:#003DA5}
 </div>
 
 <div class="container">
-
   <div class="intro-card">
     <div class="badge">PARTICIPACIÓN VOLUNTARIA</div>
     <h2>Dependencia cotidiana de la IA en estudiantes universitarios de Medellín</h2>
@@ -73,67 +64,74 @@ textarea:focus{border-color:#003DA5}
   </div>
 
   <div id="form-area">
+    <div class="error-msg" id="error-msg">Por favor completa todos los campos y acepta el consentimiento antes de enviar.</div>
 
-    <div class="form-card">
-      <div class="question-num">Pregunta 1 de 5</div>
-      <div class="question-text">¿Con qué frecuencia utilizas herramientas de inteligencia artificial (ChatGPT, Copilot, Gemini u otras) durante tu día? ¿Para qué las usas principalmente?</div>
-      <textarea id="r1" placeholder="Escribe tu respuesta aquí..."></textarea>
-    </div>
+    <form id="entrevista-form" action="https://formspree.io/f/xvzdoykd" method="POST">
 
-    <div class="form-card">
-      <div class="question-num">Pregunta 2 de 5</div>
-      <div class="question-text">¿Sientes que podrías tomar decisiones académicas o cotidianas sin consultar la IA? ¿Por qué?</div>
-      <textarea id="r2" placeholder="Escribe tu respuesta aquí..."></textarea>
-    </div>
+      <input type="hidden" name="_subject" value="Nueva entrevista – Investigación IA UNAD – Diana Pereira">
+      <input type="hidden" name="_replyto" value="pptobon23@gmail.com">
 
-    <div class="form-card">
-      <div class="question-num">Pregunta 3 de 5</div>
-      <div class="question-text">¿Has notado algún cambio en tu forma de pensar o argumentar desde que empezaste a usar IA con frecuencia?</div>
-      <textarea id="r3" placeholder="Escribe tu respuesta aquí..."></textarea>
-    </div>
+      <div class="form-card">
+        <div class="question-num">Pregunta 1 de 5</div>
+        <div class="question-text">¿Con qué frecuencia utilizas herramientas de inteligencia artificial (ChatGPT, Copilot, Gemini u otras) durante tu día? ¿Para qué las usas principalmente?</div>
+        <textarea name="Pregunta_1" placeholder="Escribe tu respuesta aquí..." required></textarea>
+      </div>
 
-    <div class="form-card">
-      <div class="question-num">Pregunta 4 de 5</div>
-      <div class="question-text">¿Tu institución educativa les ha dado orientaciones sobre el uso ético o responsable de la inteligencia artificial?</div>
-      <textarea id="r4" placeholder="Escribe tu respuesta aquí..."></textarea>
-    </div>
+      <div class="form-card">
+        <div class="question-num">Pregunta 2 de 5</div>
+        <div class="question-text">¿Sientes que podrías tomar decisiones académicas o cotidianas sin consultar la IA? ¿Por qué?</div>
+        <textarea name="Pregunta_2" placeholder="Escribe tu respuesta aquí..." required></textarea>
+      </div>
 
-    <div class="form-card">
-      <div class="question-num">Pregunta 5 de 5</div>
-      <div class="question-text">¿Crees que el uso de IA te ha hecho más o menos autónomo/a? Explícame con un ejemplo de tu experiencia.</div>
-      <textarea id="r5" placeholder="Escribe tu respuesta aquí..."></textarea>
-    </div>
+      <div class="form-card">
+        <div class="question-num">Pregunta 3 de 5</div>
+        <div class="question-text">¿Has notado algún cambio en tu forma de pensar o argumentar desde que empezaste a usar IA con frecuencia?</div>
+        <textarea name="Pregunta_3" placeholder="Escribe tu respuesta aquí..." required></textarea>
+      </div>
 
-    <div class="datos-card">
-      <h3>Datos del participante (opcionales)</h3>
-      <div class="fields-row">
-        <div class="field">
-          <label>Nombre o seudónimo</label>
-          <input type="text" id="nombre" placeholder="Ej: Laura P.">
+      <div class="form-card">
+        <div class="question-num">Pregunta 4 de 5</div>
+        <div class="question-text">¿Tu institución educativa les ha dado orientaciones sobre el uso ético o responsable de la inteligencia artificial?</div>
+        <textarea name="Pregunta_4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+      </div>
+
+      <div class="form-card">
+        <div class="question-num">Pregunta 5 de 5</div>
+        <div class="question-text">¿Crees que el uso de IA te ha hecho más o menos autónomo/a? Explícame con un ejemplo de tu experiencia.</div>
+        <textarea name="Pregunta_5" placeholder="Escribe tu respuesta aquí..." required></textarea>
+      </div>
+
+      <div class="datos-card">
+        <h3>Datos del participante (opcionales)</h3>
+        <div class="fields-row">
+          <div class="field">
+            <label>Nombre o seudónimo</label>
+            <input type="text" name="Nombre" placeholder="Ej: Laura P.">
+          </div>
+          <div class="field">
+            <label>Edad</label>
+            <input type="number" name="Edad" placeholder="Ej: 22" min="15" max="70">
+          </div>
         </div>
-        <div class="field">
-          <label>Edad</label>
-          <input type="number" id="edad" placeholder="Ej: 22" min="15" max="70">
+        <div class="fields-row">
+          <div class="field">
+            <label>Carrera / Programa</label>
+            <input type="text" name="Carrera" placeholder="Ej: Ingeniería">
+          </div>
+          <div class="field">
+            <label>Tiempo en el sector</label>
+            <input type="text" name="Tiempo_sector" placeholder="Ej: 2 años">
+          </div>
         </div>
       </div>
-      <div class="fields-row">
-        <div class="field">
-          <label>Carrera / Programa</label>
-          <input type="text" id="carrera" placeholder="Ej: Ingeniería">
-        </div>
-        <div class="field">
-          <label>Tiempo en el sector</label>
-          <input type="text" id="tiempo" placeholder="Ej: 2 años">
-        </div>
+
+      <div class="consent">
+        <input type="checkbox" id="consent">
+        <label for="consent">Otorgo mi consentimiento voluntario para participar en esta entrevista con fines académicos. Entiendo que mis respuestas son confidenciales y no me generarán ninguna consecuencia negativa.</label>
       </div>
-    </div>
 
-    <div class="consent">
-      <input type="checkbox" id="consent">
-      <label for="consent">Otorgo mi consentimiento voluntario para participar en esta entrevista con fines académicos. Entiendo que mis respuestas son confidenciales y no me generarán ninguna consecuencia negativa.</label>
-    </div>
-
-    <button class="btn-submit" onclick="enviar()">Enviar respuestas</button>
+      <button type="button" class="btn-submit" id="btn-enviar" onclick="enviar()">Enviar respuestas</button>
+    </form>
   </div>
 
   <div class="success" id="success">
@@ -143,7 +141,6 @@ textarea:focus{border-color:#003DA5}
     <h2>¡Gracias por participar!</h2>
     <p>Tus respuestas han sido registradas exitosamente.<br>Tu aporte es muy valioso para esta investigación.<br><br><strong>Diana Carolina Pereira Tobón</strong><br>UNAD – Metodología de la Investigación 2026</p>
   </div>
-
 </div>
 
 <div class="footer">
@@ -153,26 +150,49 @@ textarea:focus{border-color:#003DA5}
 </div>
 
 <script>
-function enviar() {
-  const r1 = document.getElementById('r1').value.trim();
-  const r2 = document.getElementById('r2').value.trim();
-  const r3 = document.getElementById('r3').value.trim();
-  const r4 = document.getElementById('r4').value.trim();
-  const r5 = document.getElementById('r5').value.trim();
+async function enviar() {
   const consent = document.getElementById('consent').checked;
+  const form = document.getElementById('entrevista-form');
+  const errorMsg = document.getElementById('error-msg');
+  const btn = document.getElementById('btn-enviar');
 
-  if (!r1 || !r2 || !r3 || !r4 || !r5) {
-    alert('Por favor responde todas las preguntas antes de enviar.');
+  const textos = form.querySelectorAll('textarea[required]');
+  let vacio = false;
+  textos.forEach(t => { if (!t.value.trim()) vacio = true; });
+
+  if (vacio || !consent) {
+    errorMsg.style.display = 'block';
+    window.scrollTo(0, 0);
     return;
   }
-  if (!consent) {
-    alert('Por favor marca el consentimiento de participación para continuar.');
-    return;
-  }
 
-  document.getElementById('form-area').style.display = 'none';
-  document.getElementById('success').style.display = 'block';
-  window.scrollTo(0, 0);
+  errorMsg.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const data = new FormData(form);
+
+  try {
+    const res = await fetch('https://formspree.io/f/xvzdoykd', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      document.getElementById('form-area').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+      window.scrollTo(0, 0);
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Enviar respuestas';
+      alert('Hubo un error al enviar. Intenta de nuevo.');
+    }
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = 'Enviar respuestas';
+    alert('Sin conexión. Verifica tu internet e intenta de nuevo.');
+  }
 }
 </script>
 </body>
